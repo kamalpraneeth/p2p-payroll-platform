@@ -15,9 +15,9 @@ The system consists of **three independent Spring Boot microservices** communica
 
 ```mermaid
 graph TD
-    UI[ledger-console: Port 3000 / 5173] -->|REST| PS[procurement-service: Port 8081]
-    UI -->|REST| IFS[invoice-finance-service: Port 8082]
-    UI -->|REST| PAY[payroll-service: Port 8083]
+    UI[ledger-console: Live on Vercel] -->|REST| PS[procurement-service: Live on Render]
+    UI -->|REST| IFS[invoice-finance-service: Live on Render]
+    UI -->|REST| PAY[payroll-service: Live on Render]
     
     IFS -->|REST: Validate PO Status| PS
 ```
@@ -28,7 +28,7 @@ graph TD
 - **Core Rules:**
   - POs $\le$ $10,000 are **auto-approved** on creation.
   - POs > $10,000 are saved as `PENDING_APPROVAL` and require manual supervisor approval.
-- **OpenAPI Doc:** `http://localhost:8081/swagger-ui.html`
+- **OpenAPI Doc:** [Live Swagger Spec ↗](https://procurement-service-vtv3.onrender.com/swagger-ui.html) (or `http://localhost:8081/swagger-ui.html` locally)
 
 ### 2. Invoice Finance Service (`invoice-finance-service` · Port 8082)
 - **Database:** H2 (in-memory) / MySQL swap-ready.
@@ -36,7 +36,7 @@ graph TD
 - **Core Rules:**
   - Invoices can only be raised against existing `APPROVED` Purchase Orders.
   - Integration is live via `RestTemplate` calls from `invoice-finance-service` $\rightarrow$ `procurement-service`.
-- **OpenAPI Doc:** `http://localhost:8082/swagger-ui.html`
+- **OpenAPI Doc:** [Live Swagger Spec ↗](https://invoice-finance-service.onrender.com/swagger-ui.html) (or `http://localhost:8082/swagger-ui.html` locally)
 
 ### 3. Payroll Service (`payroll-service` · Port 8083)
 - **Database:** H2 (in-memory) / MySQL swap-ready.
@@ -44,7 +44,7 @@ graph TD
 - **Core Rules:**
   - Net Pay Formula: $\text{Net} = \text{Gross} - (10\% \text{ Tax}) - \$1,500\text{ PF Deduction}$.
   - Idempotency guard: Prevent processing payroll twice for the same employee in the same month (`YYYY-MM`).
-- **OpenAPI Doc:** `http://localhost:8083/swagger-ui.html`
+- **OpenAPI Doc:** [Live Swagger Spec ↗](https://payroll-service-epbi.onrender.com/swagger-ui.html) (or `http://localhost:8083/swagger-ui.html` locally)
 
 ### 4. Ledger Console Frontend (`ledger-console` · Port 3000 / 5173)
 - **Tech Stack:** React 19, TypeScript, Tailwind CSS v4, `@tanstack/react-query`, `framer-motion`, `recharts`.
