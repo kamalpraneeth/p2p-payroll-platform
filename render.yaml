@@ -17,12 +17,8 @@ services:
     plan: free
     startCommand: ""
     envVars:
-      # Automatically wires the internal host address of the procurement-service
       - key: PROCUREMENT_SERVICE_BASE_URL
-        fromService:
-          name: procurement-service
-          type: web
-          property: host
+        value: https://procurement-service-vtv3.onrender.com
 
   # ── Payroll Service ────────────────────────────────────────────────────────
   - type: web
