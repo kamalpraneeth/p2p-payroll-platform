@@ -57,10 +57,8 @@ export function OverviewPage() {
 
       {/* Chart */}
       <div
+        className="glass-panel"
         style={{
-          background: '#fff',
-          border: '1px solid var(--line)',
-          borderRadius: '4px',
           padding: '1.5rem',
         }}
       >
@@ -92,12 +90,12 @@ export function OverviewPage() {
             <AreaChart data={chartData} margin={{ top: 5, right: 20, left: 10, bottom: 5 }}>
               <defs>
                 <linearGradient id="colorProcurement" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#1F5E4C" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#1F5E4C" stopOpacity={0.02} />
+                  <stop offset="5%" stopColor="var(--ledger-green)" stopOpacity={0.4} />
+                  <stop offset="95%" stopColor="var(--ledger-green)" stopOpacity={0.01} />
                 </linearGradient>
                 <linearGradient id="colorPayroll" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#A67C3D" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#A67C3D" stopOpacity={0.02} />
+                  <stop offset="5%" stopColor="var(--gold-ink)" stopOpacity={0.4} />
+                  <stop offset="95%" stopColor="var(--gold-ink)" stopOpacity={0.01} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" />
@@ -112,7 +110,7 @@ export function OverviewPage() {
                 type="monotone"
                 dataKey="procurement"
                 name="Procurement Spend"
-                stroke="#1F5E4C"
+                stroke="var(--ledger-green)"
                 strokeWidth={2}
                 fill="url(#colorProcurement)"
               />
@@ -120,7 +118,7 @@ export function OverviewPage() {
                 type="monotone"
                 dataKey="payroll"
                 name="Payroll Cost"
-                stroke="#A67C3D"
+                stroke="var(--gold-ink)"
                 strokeWidth={2}
                 fill="url(#colorPayroll)"
               />
@@ -137,11 +135,9 @@ function SummaryCard({ label, value, sub, color }: {
 }) {
   return (
     <div
+      className="glass-panel"
       style={{
-        border: '1px solid var(--line)',
-        borderRadius: '4px',
         padding: '1.25rem',
-        background: '#fff',
         borderTop: `3px solid ${color}`,
       }}
     >

@@ -17,8 +17,10 @@ export function LedgerTabs() {
       role="navigation"
       aria-label="Main navigation"
       style={{
-        background: 'var(--paper)',
-        borderBottom: '1px solid var(--line)',
+        background: 'rgba(15, 22, 40, 0.75)',
+        backdropFilter: 'blur(20px)',
+        WebkitBackdropFilter: 'blur(20px)',
+        borderBottom: '1px solid rgba(255,255,255,0.08)',
         display: 'flex',
         padding: '0 2rem',
         overflowX: 'auto',
@@ -33,14 +35,15 @@ export function LedgerTabs() {
             display: 'flex',
             alignItems: 'center',
             gap: '0.4rem',
-            padding: '0.875rem 1.25rem 0.8rem',
+            padding: '1rem 1.25rem 0.9rem',
             textDecoration: 'none',
-            fontFamily: '"Inter", sans-serif',
-            fontWeight: isActive ? 600 : 400,
+            fontFamily: '"Plus Jakarta Sans", sans-serif',
+            fontWeight: isActive ? 600 : 500,
             fontSize: '0.85rem',
-            color: isActive ? 'var(--ledger-green)' : 'var(--ink-muted, #5A6270)',
+            color: isActive ? 'var(--ledger-green)' : 'var(--ink-muted)',
             borderBottom: isActive ? '2px solid var(--ledger-green)' : '2px solid transparent',
-            transition: 'color 0.15s, border-color 0.15s',
+            textShadow: isActive ? '0 0 10px rgba(16, 185, 129, 0.3)' : 'none',
+            transition: 'all 0.15s ease-in-out',
             whiteSpace: 'nowrap',
             position: 'relative',
           })}

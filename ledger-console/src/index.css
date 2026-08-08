@@ -1,27 +1,29 @@
-/* ─── Ledger Console Global Styles ────────────────────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+/* ─── P2P-Payroll Platform Global Styles ────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ─── CSS Design Tokens ──────────────────────────────────────────────────── */
+/* ─── Premium Modern Dark & Glassmorphism Tokens ───────────────────────── */
 :root {
-  --ink:          #14171C;
-  --paper:        #F7F5F0;
-  --ledger-green: #1F5E4C;
-  --stamp-red:    #B3432B;
-  --gold-ink:     #A67C3D;
-  --line:         #D8D3C7;
+  --ink:          #F3F4F6; /* Gray 100 */
+  --paper:        #0B0F19; /* Deep Slate space background */
+  --ledger-green: #10B981; /* Neon Emerald */
+  --stamp-red:    #EF4444; /* Neon Crimson */
+  --gold-ink:     #F59E0B; /* Neon Amber */
+  --line:         rgba(255, 255, 255, 0.08); /* Transparent glass separator */
+  --ink-muted:    #9CA3AF; /* Gray 400 */
 
-  /* Derived tokens */
-  --ledger-green-light: #EAF3EF;
-  --stamp-red-light:    #F9EAE6;
-  --gold-ink-light:     #F8F2E8;
-  --ink-muted:          #5A6270;
+  /* Derived glow and background tokens */
+  --glass-bg:           rgba(17, 24, 39, 0.55); /* Translucent dark blue-gray */
+  --glass-border:       rgba(255, 255, 255, 0.06);
+  --ledger-green-light: rgba(16, 185, 129, 0.1);
+  --stamp-red-light:    rgba(239, 68, 68, 0.1);
+  --gold-ink-light:     rgba(245, 158, 11, 0.1);
 }
 
-/* ─── Base Reset ─────────────────────────────────────────────────────────── */
+/* ─── Base Reset & Ambient Background Glow ────────────────────────────── */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -35,61 +37,77 @@ html {
 }
 
 body {
-  font-family: 'Inter', 'Source Sans Pro', sans-serif;
+  font-family: 'Inter', sans-serif;
   background-color: var(--paper);
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 90% 80%, rgba(245, 158, 11, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.04) 0%, transparent 50%);
+  background-attachment: fixed;
   color: var(--ink);
   min-height: 100vh;
 }
 
-/* ─── Tabular number alignment for all monetary values ───────────────────── */
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum";
-}
-
-/* ─── Typography utilities ───────────────────────────────────────────────── */
+/* ─── Typography Utility overrides ─────────────────────────────────────── */
 .font-display {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.02em;
 }
 
 .font-mono-data {
-  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-family: 'IBM Plex Mono', monospace;
   font-variant-numeric: tabular-nums;
 }
 
-/* ─── Ledger Table Styles ────────────────────────────────────────────────── */
+/* ─── Glassmorphism Cards & Containers ─────────────────────────────────── */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45), 0 0 1px 1px rgba(255,255,255,0.05) inset;
+}
+
+/* ─── Modern Ledger Table Styles ───────────────────────────────────────── */
 .ledger-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
 }
 
 .ledger-table th {
   text-align: left;
-  font-family: 'Inter', sans-serif;
-  font-weight: 500;
-  font-size: 0.7rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-muted);
-  border-bottom: 2px solid var(--line);
-  padding: 0.625rem 0.75rem;
-}
-
-.ledger-table th.text-right,
-.ledger-table td.text-right {
-  text-align: right;
+  border-bottom: 1px solid var(--line);
+  padding: 0.875rem 1rem;
 }
 
 .ledger-table td {
-  padding: 0.75rem 0.75rem;
+  padding: 0.875rem 1rem;
   border-bottom: 1px solid var(--line);
   color: var(--ink);
   vertical-align: middle;
+  transition: background-color 0.15s ease;
 }
 
-.ledger-table tbody tr:hover {
-  background-color: rgba(212, 207, 198, 0.2);
+.ledger-table tbody tr {
+  background-color: transparent;
+}
+
+.ledger-table tbody tr:hover td {
+  background-color: rgba(255, 255, 255, 0.02);
 }
 
 .ledger-table .amount-col {
@@ -98,14 +116,14 @@ body {
   text-align: right;
 }
 
-/* ─── Focus styles (accessible) ─────────────────────────────────────────── */
+/* ─── Focus Styles (accessible & glow-effect) ─────────────────────────── */
 :focus-visible {
   outline: 2px solid var(--ledger-green);
   outline-offset: 2px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
-/* ─── Scrollbar ──────────────────────────────────────────────────────────── */
+/* ─── Modernized Scrollbar ─────────────────────────────────────────────── */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -114,11 +132,14 @@ body {
   background: var(--paper);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--line);
+  background: rgba(255, 255, 255, 0.15);
   border-radius: 3px;
 }
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
 
-/* ─── Reduced-motion respect ─────────────────────────────────────────────── */
+/* ─── Reduced-motion respect ────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

@@ -115,7 +115,7 @@ export function PayrollPage() {
             exit={{ opacity: 0, height: 0 }}
             style={{ overflow: 'hidden', marginBottom: '1.5rem' }}
           >
-            <div style={{ border: '1px solid var(--line)', borderTop: '3px solid var(--ink)', borderRadius: '4px', padding: '1.5rem', background: '#fff' }}>
+            <div className="glass-panel" style={{ borderTop: '3px solid var(--ink)', padding: '1.5rem' }}>
               <h2 style={{ fontSize: '0.9rem', fontWeight: 600, marginBottom: '1rem', color: 'var(--ink)' }}>Register Employee</h2>
               {empError && <InlineError message={empError} />}
               <form onSubmit={handleAddEmployee}>
@@ -157,7 +157,7 @@ export function PayrollPage() {
               description="Add your first employee using the button above. Once registered, you can run their monthly payroll."
             />
           ) : (
-            <div style={{ border: '1px solid var(--line)', borderRadius: '4px', overflow: 'hidden', background: '#fff' }}>
+            <div className="glass-panel" style={{ overflow: 'hidden' }}>
               <table className="ledger-table">
                 <thead>
                   <tr>
@@ -232,7 +232,7 @@ export function PayrollPage() {
                   exit={{ opacity: 0, height: 0 }}
                   style={{ overflow: 'hidden', marginBottom: '1rem' }}
                 >
-                  <div style={{ border: '1px solid var(--line)', borderTop: '3px solid var(--ledger-green)', borderRadius: '4px', padding: '1rem', background: '#fff' }}>
+                  <div className="glass-panel" style={{ borderTop: '3px solid var(--ledger-green)', padding: '1rem' }}>
                     <p style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', marginBottom: '0.75rem' }}>
                       Running payroll for <strong>{selectedEmployee.name}</strong>.
                       Formula: Net = Gross − 10% tax − $1,500 PF
@@ -285,7 +285,7 @@ export function PayrollPage() {
                 }
               />
             ) : (
-              <div style={{ border: '1px solid var(--line)', borderRadius: '4px', overflow: 'hidden', background: '#fff' }}>
+              <div className="glass-panel" style={{ overflow: 'hidden' }}>
                 <table className="ledger-table">
                   <thead>
                     <tr>
@@ -330,13 +330,13 @@ const labelStyle: React.CSSProperties = {
 const inputStyle: React.CSSProperties = {
   width: '100%',
   padding: '0.6rem 0.75rem',
-  border: '1px solid var(--line)',
-  borderRadius: '3px',
+  border: '1px solid rgba(255, 255, 255, 0.08)',
+  borderRadius: '4px',
   fontSize: '0.875rem',
   color: 'var(--ink)',
   outline: 'none',
   fontFamily: '"Inter", sans-serif',
-  background: '#fff',
+  background: 'rgba(255, 255, 255, 0.03)',
 };
 
 const btnPrimaryStyle: React.CSSProperties = {
@@ -355,6 +355,6 @@ const btnPrimaryStyle: React.CSSProperties = {
 const btnSecondaryStyle: React.CSSProperties = {
   ...btnPrimaryStyle,
   background: 'transparent',
-  border: '1px solid var(--line)',
+  border: '1px solid rgba(255, 255, 255, 0.12)',
   color: 'var(--ink)',
 };

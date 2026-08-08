@@ -106,12 +106,10 @@ export function InvoicesPage() {
             style={{ overflow: 'hidden', marginBottom: '1.5rem' }}
           >
             <div
+              className="glass-panel"
               style={{
-                border: '1px solid var(--line)',
                 borderTop: '3px solid var(--gold-ink, #A67C3D)',
-                borderRadius: '4px',
                 padding: '1.5rem',
-                background: '#fff',
               }}
             >
               <h2 style={{ fontSize: '0.9rem', fontWeight: 600, marginBottom: '0.5rem', color: 'var(--ink)' }}>
@@ -196,7 +194,7 @@ export function InvoicesPage() {
           description="Raise your first invoice against an approved Purchase Order. If no POs are approved yet, head to the Procurement book first."
         />
       ) : (
-        <div style={{ border: '1px solid var(--line)', borderRadius: '4px', overflow: 'hidden', background: '#fff' }}>
+        <div className="glass-panel" style={{ overflow: 'hidden' }}>
           <table className="ledger-table">
             <thead>
               <tr>
@@ -271,11 +269,11 @@ const labelStyle: React.CSSProperties = {
 const inputStyle: React.CSSProperties = {
   width: '100%',
   padding: '0.6rem 0.75rem',
-  border: '1px solid var(--line)',
-  borderRadius: '3px',
+  border: '1px solid rgba(255, 255, 255, 0.08)',
+  borderRadius: '4px',
   fontSize: '0.875rem',
   color: 'var(--ink)',
   outline: 'none',
   fontFamily: '"Inter", sans-serif',
-  background: '#fff',
+  background: 'rgba(255, 255, 255, 0.03)',
 };

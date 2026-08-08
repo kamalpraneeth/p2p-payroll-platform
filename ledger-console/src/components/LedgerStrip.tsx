@@ -43,9 +43,11 @@ export function LedgerStrip() {
   return (
     <div
       style={{
-        background: 'var(--ink)',
-        color: 'var(--paper)',
-        borderBottom: '3px solid var(--ledger-green)',
+        background: 'rgba(15, 22, 40, 0.75)',
+        backdropFilter: 'blur(20px)',
+        WebkitBackdropFilter: 'blur(20px)',
+        color: 'var(--ink)',
+        borderBottom: '1px solid rgba(255,255,255,0.08)',
         padding: '0 2rem',
         display: 'flex',
         alignItems: 'stretch',
