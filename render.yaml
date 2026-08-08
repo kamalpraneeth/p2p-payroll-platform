@@ -1,0 +1,34 @@
+services:
+  # ── Procurement Service ────────────────────────────────────────────────────
+  - type: web
+    name: procurement-service
+    env: docker
+    dockerContext: ./procurement-service
+    dockerfilePath: ./Dockerfile
+    plan: free
+    startCommand: "" # Uses EXPOSE and ENTRYPOINT from Dockerfile
+
+  # ── Invoice Finance Service ────────────────────────────────────────────────
+  - type: web
+    name: invoice-finance-service
+    env: docker
+    dockerContext: ./invoice-finance-service
+    dockerfilePath: ./Dockerfile
+    plan: free
+    startCommand: ""
+    envVars:
+      # Automatically wires the internal host address of the procurement-service
+      - key: PROCUREMENT_SERVICE_BASE_URL
+        fromService:
+          name: procurement-service
+          type: web
+          property: host
+
+  # ── Payroll Service ────────────────────────────────────────────────────────
+  - type: web
+    name: payroll-service
+    env: docker
+    dockerContext: ./payroll-service
+    dockerfilePath: ./Dockerfile
+    plan: free
+    startCommand: ""
