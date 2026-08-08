@@ -4,7 +4,7 @@ services:
     name: procurement-service
     env: docker
     dockerContext: ./procurement-service
-    dockerfilePath: ./Dockerfile
+    dockerfilePath: procurement-service/Dockerfile
     plan: free
     startCommand: "" # Uses EXPOSE and ENTRYPOINT from Dockerfile
 
@@ -13,7 +13,7 @@ services:
     name: invoice-finance-service
     env: docker
     dockerContext: ./invoice-finance-service
-    dockerfilePath: ./Dockerfile
+    dockerfilePath: invoice-finance-service/Dockerfile
     plan: free
     startCommand: ""
     envVars:
@@ -29,6 +29,6 @@ services:
     name: payroll-service
     env: docker
     dockerContext: ./payroll-service
-    dockerfilePath: ./Dockerfile
+    dockerfilePath: payroll-service/Dockerfile
     plan: free
     startCommand: ""
