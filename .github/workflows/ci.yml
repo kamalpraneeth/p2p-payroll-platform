@@ -1,0 +1,59 @@
+name: P2P Payroll Platform CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  # ─── Job 1: Build & Test Backend Microservices ─────────────────────────────
+  backend-services:
+    name: Build & Test Spring Boot Services
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        service: [ procurement-service, invoice-finance-service, payroll-service ]
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Run Maven Tests & Build
+        run: |
+          cd ${{ matrix.service }}
+          mvn clean test -Dspring.profiles.active=test
+
+  # ─── Job 2: Build & Lint React Frontend ─────────────────────────────────────
+  frontend-console:
+    name: Build & Lint React Console
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: ledger-console/package-lock.json
+
+      - name: Install Dependencies
+        run: |
+          cd ledger-console
+          npm ci --legacy-peer-deps
+
+      - name: Compile and Build
+        run: |
+          cd ledger-console
+          npm run build

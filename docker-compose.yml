@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  # ── Procurement Microservice ───────────────────────────────────────────────
+  procurement-service:
+    build:
+      context: ./procurement-service
+      dockerfile: Dockerfile
+    container_name: procurement-service
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      # If swap to MySQL is desired:
+      # - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-db:3306/procurementdb
+      # - SPRING_DATASOURCE_USERNAME=root
+      # - SPRING_DATASOURCE_PASSWORD=secret
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # ── Invoice Finance Microservice ───────────────────────────────────────────
+  invoice-finance-service:
+    build:
+      context: ./invoice-finance-service
+      dockerfile: Dockerfile
+    container_name: invoice-finance-service
+    ports:
+      - "8082:8082"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      # Point to procurement-service container inside the Docker network
+      - PROCUREMENT_SERVICE_BASE_URL=http://procurement-service:8081
+    depends_on:
+      procurement-service:
+        condition: service_started
+
+  # ── Payroll Microservice ────────────────────────────────────────────────────
+  payroll-service:
+    build:
+      context: ./payroll-service
+      dockerfile: Dockerfile
+    container_name: payroll-service
+    ports:
+      - "8083:8083"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+    depends_on:
+      - procurement-service
+
+  # ── React Frontend Console (served via Nginx) ──────────────────────────────
+  ledger-console:
+    build:
+      context: ./ledger-console
+      dockerfile: Dockerfile
+    container_name: ledger-console
+    ports:
+      - "3000:3000"
+    depends_on:
+      - procurement-service
+      - invoice-finance-service
+      - payroll-service
