@@ -110,3 +110,12 @@ export const runPayroll = (data: RunPayrollRequest): Promise<PayrollRun> =>
 
 export const fetchPayslips = (employeeId: number): Promise<PayrollRun[]> =>
   apiFetch(`${PAYROLL_BASE_URL}/api/payroll/${employeeId}/payslips`);
+
+// Clear/Reset all microservices databases
+export const clearAllData = async (): Promise<void> => {
+  await Promise.allSettled([
+    fetch(`${PROCUREMENT_BASE_URL}/api/purchase-orders/clear`, { method: 'DELETE' }),
+    fetch(`${INVOICE_BASE_URL}/api/invoices/clear`, { method: 'DELETE' }),
+    fetch(`${PAYROLL_BASE_URL}/api/employees/clear`, { method: 'DELETE' }),
+  ]);
+};
