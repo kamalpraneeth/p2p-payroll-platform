@@ -72,7 +72,7 @@ export function LedgerStrip() {
             color: '#F7F5F0',
           }}
         >
-          Ledger
+          P2P-Payroll
         </div>
         <div
           style={{
@@ -84,7 +84,7 @@ export function LedgerStrip() {
             marginTop: '2px',
           }}
         >
-          P2P Console
+          Console
         </div>
       </div>
 
