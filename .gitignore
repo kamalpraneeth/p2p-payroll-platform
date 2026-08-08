@@ -1,0 +1,28 @@
+# ─── Java & Maven ───
+**/target/
+**/*.class
+**/*.jar
+**/*.war
+**/*.ear
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.factorypath
+.metadata/
+bin/
+
+# ─── Node & React ───
+**/node_modules/
+**/dist/
+.env*.local
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ─── OS Files ───
+.DS_Store
+Thumbs.db
