@@ -48,4 +48,12 @@ public class InvoiceController {
     public ResponseEntity<InvoiceResponse> markAsPaid(@PathVariable Long id) {
         return ResponseEntity.ok(invoiceService.markAsPaid(id));
     }
+
+    @DeleteMapping("/clear")
+    @Operation(summary = "Clear all Invoices",
+               description = "Delete all invoices from database.")
+    public ResponseEntity<Void> clearInvoices() {
+        invoiceService.clearAll();
+        return ResponseEntity.noContent().build();
+    }
 }

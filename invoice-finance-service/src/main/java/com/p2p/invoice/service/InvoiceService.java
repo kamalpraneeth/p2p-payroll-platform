@@ -131,4 +131,8 @@ public class InvoiceService {
                     + "Ensure it is running at: " + procurementServiceBaseUrl, ex);
         }
     }
+
+    public void clearAll() {
+        invoiceRepository.deleteAll();
+    }
 }

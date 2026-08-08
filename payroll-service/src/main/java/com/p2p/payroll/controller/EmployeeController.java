@@ -41,4 +41,12 @@ public class EmployeeController {
     public ResponseEntity<EmployeeResponse> getEmployeeById(@PathVariable Long id) {
         return ResponseEntity.ok(employeeService.getEmployeeById(id));
     }
+
+    @DeleteMapping("/clear")
+    @Operation(summary = "Clear all Employees",
+               description = "Delete all employees and payroll runs from database.")
+    public ResponseEntity<Void> clearAll() {
+        employeeService.clearAll();
+        return ResponseEntity.noContent().build();
+    }
 }

@@ -68,4 +68,12 @@ public class PurchaseOrderController {
             @PathVariable Long id) {
         return ResponseEntity.ok(purchaseOrderService.rejectPurchaseOrder(id));
     }
+
+    @DeleteMapping("/clear")
+    @Operation(summary = "Clear all Purchase Orders",
+               description = "Delete all purchase orders from database.")
+    public ResponseEntity<Void> clearPurchaseOrders() {
+        purchaseOrderService.clearAll();
+        return ResponseEntity.noContent().build();
+    }
 }

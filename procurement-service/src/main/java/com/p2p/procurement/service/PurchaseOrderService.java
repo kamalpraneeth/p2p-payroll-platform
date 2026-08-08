@@ -106,4 +106,8 @@ public class PurchaseOrderService {
         po.setStatus(POStatus.REJECTED);
         return PurchaseOrderResponse.from(purchaseOrderRepository.save(po));
     }
+
+    public void clearAll() {
+        purchaseOrderRepository.deleteAll();
+    }
 }
