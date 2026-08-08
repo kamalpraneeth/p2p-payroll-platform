@@ -1,6 +1,8 @@
 # P2P-Payroll Platform (Ledger Console)
 
-An enterprise Procure-to-Pay (P2P) and Payroll microservices platform designed for corporate finance departments. The platform integrates purchasing, invoicing, and payroll workflows into a single cohesive control room styled with a premium "Ledger Console" paper-trail aesthetic.
+**[Live Platform ↗](https://p2p-payroll-platform.vercel.app) | [Source Code ↗](https://github.com/kamalpraneeth/p2p-payroll-platform)**
+
+An enterprise Procure-to-Pay (P2P) and Payroll microservices platform designed for corporate finance departments. The platform integrates purchasing, invoicing, and payroll workflows into a single cohesive control room styled with a premium "Ledger Console" glassmorphic dark-mode aesthetic.
 
 ### 📐 Architecture Summary
 The system is built as a set of decoupled, domain-driven microservices (`procurement-service`, `invoice-finance-service`, and `payroll-service`) built on Spring Boot 3.x and Java 17. The services interact using REST calls where necessary (such as Invoice validation querying Procurement status) and maintain separate transactional boundary contexts with in-memory H2 databases. The user interface is a single-page React console that aggregates data from all three backends dynamically, implementing optimized client-side routing, query caching, and lazy loaded view bundles.
